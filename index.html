@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shimmie! 🌸</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* إعدادات الخلفية العامة ممتدة بالكامل حافة لحافة */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd1e8 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            perspective: 1000px;
+        }
+
+        /* ----- الجواب والمرحلة الأولى ----- */
+        .envelope-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hint-text {
+            color: #ae7284;
+            font-size: 1.3rem;
+            font-weight: 500;
+            animation: floatText 2s infinite ease-in-out;
+            text-align: center;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        /* جعل أبعاد الجواب مرنة لتناسب الشاشات الصغيرة */
+        .envelope {
+            position: relative;
+            width: 280px;
+            max-width: 85vw;
+            height: 180px;
+            background-color: #ffffff;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.25);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 100px solid #fcf6f8;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 5;
+        }
+
+        /* ضبط شكل المثلث فوق الجواب ليكون متناسقاً دائماً */
+        @media (max-width: 320px) {
+            .envelope { width: 240px; }
+            .envelope::before { border-left-width: 120px; border-right-width: 120px; }
+        }
+
+        .flower-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 45px;
+            z-index: 6;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.12); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* ----- نص الرسالة النهائي ريسبونسيف ----- */
+        .love-message {
+            position: absolute;
+            /* حجم خط ذكي يتغير حسب عرض الشاشة لمنع الخروج عن الحواف */
+            font-size: min(4.5rem, 12vw); 
+            font-weight: bold;
+            color: #ae7284;
+            text-shadow: 4px 4px 15px rgba(255, 255, 255, 1), -4px -4px 15px rgba(255, 255, 255, 1), 0 0 25px rgba(255, 71, 126, 0.8);
+            font-family: 'Dancing Script', cursive, sans-serif;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 200;
+            pointer-events: none;
+            text-align: center;
+            width: 90%;
+            max-width: 800px;
+            box-sizing: border-box;
+        }
+
+        .love-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ستايل الورود */
+        .flower {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.3) rotate(0deg);
+            transition: opacity 1.8s ease-in-out, transform 2.2s ease-out;
+            z-index: 10;
+        }
+
+        /* إخفاء العناصر بسلاسة */
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(0) rotate(-10deg) !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-section" id="envelopeSection">
+        <div class="hint-text">OPEN <3</div>
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="flower-seal">🌸</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="love-message" id="loveMessage">Shimmie is love</div>
+
+    <script>
+        const flowerImages = [
+            'images/yellily.png',
+            'images/lily.png',
+            'images/pinkf.png',
+            'images/pinklily.png',
+            'images/tulip.png',
+            'images/tulip1.png'
+        ];
+
+        function openEnvelope() {
+            const envelopeSection = document.getElementById('envelopeSection');
+            const message = document.getElementById('loveMessage');
+            
+            envelopeSection.classList.add('fade-out');
+            
+            setTimeout(() => {
+                message.classList.add('show');
+            }, 400);
+
+            // تشغيل عاصفة الورد الذكية المخصصة لأبعاد الشاشة الحالية
+            startNaturalFlowerShower();
+        }
+
+        function startNaturalFlowerShower() {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+
+            // فحص ذكي: لو الشاشة صغيرة (موبايل أقل من 768px) بنقلل العدد الإجمالي عشان الزحمة
+            const isMobile = screenWidth < 768;
+            const totalFlowers = isMobile ? 180 : 350; 
+            let currentCount = 0;
+
+            const interval = setInterval(() => {
+                if (currentCount >= totalFlowers) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                // نطلق وردتين وردتين في كل خطوة
+                for(let i = 0; i < 2; i++) {
+                    const x = (Math.random() * (screenWidth + 100)) - 50;
+                    const y = (Math.random() * (screenHeight + 100)) - 50;
+                    
+                    createNaturalFlower(x, y, isMobile);
+                    currentCount++;
+                }
+            }, 45);
+        }
+
+        function createNaturalFlower(x, y, isMobile) {
+            const flower = document.createElement('img');
+            
+            const randomFlowerSrc = flowerImages[Math.floor(Math.random() * flowerImages.length)];
+            flower.src = randomFlowerSrc;
+            flower.classList.add('flower');
+
+            // حجم الورد يتعدل ذكياً: لو موبايل بيكبر بين (45px لـ 85px) ولو كمبيوتر (70px لـ 140px)
+            const minSize = isMobile ? 45 : 70;
+            const maxSizeRange = isMobile ? 40 : 70;
+            const size = Math.floor(Math.random() * maxSizeRange) + minSize;
+            
+            flower.style.width = `${size}px`;
+            flower.style.height = 'auto';
+
+            flower.style.left = `${x}px`;
+            flower.style.top = `${y}px`;
+
+            const randomRotation = Math.floor(Math.random() * 360);
+
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.style.opacity = '1';
+                flower.style.transform = `scale(1) rotate(${randomRotation}deg)`;
+            }, 50);
+        }
+    </script>
+</body>
+</html>
